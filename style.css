@@ -1,39 +1,53 @@
 /* ─── Reset & Variables ─────────────────────────────────────────────────── */
 
 :root {
+/* PRIMITIVES */
 
-  --bg:           #003422;
-  --fg:           #1c1c1c;
+  --gray-1: #111;
+  --gray-2: #191919;
+  --gray-3: #232323;
+  --gray-4: #2a2a2a;
+  --gray-5: #313131;
+  --gray-6: #3a3a3a;
+  --gray-7: #484848;
+  --gray-8: #616161;
+  --gray-9: #6f6f6f;
+  --gray-10: #7c7c7c;
+  --gray-11: #b4b4b4;
+  --gray-12: #eee;
 
-  --primary:      #f2f2f2;
-  --secondary:    #3d3d3d;
-  
-  --border:       #1c1c1c;
-  --hover-bg:     #1d1d1d;
+/* SEMANTIC TOKENS */
+ 
+  --bg: var(--gray-1);
 
-  --node-off:     #c1c1c1;
-  --node-on:      #f0ede8;
-  
-  --node-stroke:  #535353;
-  --node-stroke-active:  #7b7b7b;
+  --button-default: var(--gray-1);
+  --button-hover: var(--gray-3);
+  --button-selected: var(--gray-6);
 
-  --edge-off:     #535353;
-  --edge-on:      #767676;
+  --text-primary: var(--gray-12);
+  --text-secondary: var(--gray-10);
+  --text-tertiary: var(--gray-8);
 
-  --dimmed-filtered-out:     #1f1f1f;
+  --node-default: var(--gray-7);
+  --node-hover: var(--gray-8);
+  --node-selected: var(--gray-10);
+  --node-disabled: var(--gray-5);
 
-  --label-off:    #3a3a3a;
-  --label-on:     #f0ede8;
+  --link-disabled: var(--gray-5);
+  --link-default: var(--gray-8);
+  --link-active: var(--gray-10);
 
-  --header-h:     58px;
-  --footer-h:     58px;
+/* LAYOUT */
 
-/* FONTS */
+  --header-h: 58px;
+  --footer-h: 58px;
+
+/* FONT STYLE */
+
   --fontsize: 12px;
   --fontweight: 300;
   --line-height: 1.5;
   --letter-spacing: 0.04em;
-
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -41,7 +55,7 @@
 html, body {
   height: 100%;
   background: var(--bg);
-  color: var(--primary);
+  color: var(--text-primary);
   font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
   text-transform: uppercase;
@@ -72,7 +86,7 @@ header {
   font-size: var(--fontsize);
   font-weight: var(--fontweight);
   letter-spacing: var(--letter-spacing);
-  color: var(--primary);
+  color: var(--text-primary);
   cursor: pointer;
   transition: opacity 0.2s;
 }
@@ -109,7 +123,7 @@ header {
 #bio-text {
   font-size: var(--fontsize);
   font-weight: var(--fontweight);
-  color: var(--textcolor);
+  color: var(--text-primary);
   letter-spacing: var(--letter-spacing);
   line-height: var(--line-height);
   text-transform: uppercase;
@@ -119,7 +133,7 @@ header {
   align-self: flex-start;
   background: none;
   border: none;
-  color: var(--secondary);
+  color: var(--text-secondary);
   font-size: var(--fontsize);
   font-family: "Inter", sans-serif;
   font-weight: var(--fontweight);
@@ -134,12 +148,12 @@ header {
   text-decoration: underline;
 }
 
-.tagline {
+/* .tagline {
   font-size: var(--fontsize);
   color: var(--primary);
   font-style: italic;
   letter-spacing: var(--letter-spacing);
-}
+} */
 
 .social-links {
   display: flex;
@@ -149,7 +163,7 @@ header {
 }
 
 .social-links a {
-  color: var(--primary);
+  color: var(--text-primary);
   text-decoration: none;
   font-size: var(--fontsize);
   font-weight: var(--fontweight);
@@ -171,8 +185,8 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
   background-size: 42px 42px;
   mask-image: radial-gradient(ellipse 30% 50% at 50% 50%, black 0%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 30% 50% at 50% 50%, black 0%, transparent 100%);
@@ -225,7 +239,7 @@ aside {
   font-weight: var(--fontweight);
   text-align: right;
   line-height: var(--line-height);
-  color: var(--secondary)
+  color: var(--text-secondary)
   
 }
 
@@ -235,7 +249,7 @@ aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; 
 
 .loading-msg {
   font-size: var(--fontsize);
-  color: var(--primary);
+  color: var(--text-secondary);
   letter-spacing: var(--letter-spacing);
   padding: 8px 4px;
 }
@@ -249,7 +263,7 @@ aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; 
   padding: 10px 12px;
   background: transparent;
   border-radius: 99px;
-  color: var(--primary);
+  color: var(--text-primary);
   cursor: pointer;
   text-align: left;
   text-decoration: none;
@@ -259,9 +273,9 @@ aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; 
 
 .project-btn:hover,
 .project-btn.is-active {
-  border-color: #333;
-  color: var(--primary);
-  background: var(--hover-bg);
+  /* border-color: #333; */
+  color: var(--text-primary);
+  background: var(--button-hover);
   transform: translateX(6px);
   transition: background 0.4s, transform 0.8s ease;
 }
@@ -277,14 +291,14 @@ aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; 
 
 .project-btn-platform {
   font-size: var(--fontsize);
-  color: #2e2e2e;
+  color: var(--text-secondary);
   transition: color 0.2s;
   display: none;
 }
 
 .project-btn:hover .project-btn-platform,
 .project-btn.is-active .project-btn-platform {
-  color: #555;
+  color: var(--text-secondary);
   display:block;
 }
 
@@ -308,23 +322,23 @@ aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; 
 /* ─── D3 Graph Elements ─────────────────────────────────────────────────── */
 
 .link {
-  stroke: var(--edge-off);
+  stroke: var(--link-default);
   stroke-width: 1px;
   opacity: .6;
   transition: stroke 0.3s ease;
 }
 
 .link.is-active {
-  stroke: var(--edge-on); 
+  stroke: var(--link-active); 
 }
 
 .link.is-dimmed {
-  stroke: var(--dimmed-filtered-out);
+  stroke: var(--link-disabled);
 }
 
 .node circle {
   fill: var(--bg);
-  stroke: var(--node-stroke);
+  stroke: var(--node-default);
   stroke-width: 1px;
   cursor: pointer;
   filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 10px rgba(75,100,255,0.1));
@@ -332,30 +346,31 @@ aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; 
 }
 
 .node circle:hover {
+  stroke: var(--node-hover);
   filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 8px rgba(75,100,255,0.35));
   /* transition: filter .1s linear; */
 }
 
 .node.is-active circle {
   fill: var(--bg);
-  stroke: var(--edge-on);
+  stroke: var(--node-hover);
   filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 12px rgba(75,100,255,0.35));
 }
 
 .node.is-dimmed circle {
   fill: var(--bg);
-  stroke: var(--dimmed-filtered-out);
+  stroke: var(--node-disabled);
   filter: drop-shadow(0px 0px 30px rgba(75,100,255,0));
 }
 
 .node.is-selected circle {
   fill: var(--bg);
-  stroke: var(--edge-on);
+  stroke: var(--node-selected);
   filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 12px rgba(75,100,255,0.35));
 }
 
 .node text {
-  fill: var(--node-stroke);
+  fill: var(--text-secondary);
   font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
   font-weight: var(--fontweight);
@@ -368,15 +383,15 @@ aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; 
 }
 
 .node:hover text {
-  fill: var(--primary);
+  fill: var(--text-primary);
 }
 
 .node.is-active text {
-  fill: var(--primary);
+  fill: var(--text-primary);
 }
 
 .node.is-dimmed text {
-  fill: var(--dimmed-filtered-out);
+  display: none;
   filter: drop-shadow(0px 0px 30px rgba(255,255,255,0));
 }
 
