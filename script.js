@@ -73,6 +73,13 @@ function applyConfig() {
   document.getElementById('link-behance').href   = CONFIG.BEHANCE;
   document.getElementById('link-email').href     = CONFIG.EMAIL;
 
+  const navToggle = document.getElementById('nav-toggle');
+  const header    = document.querySelector('header');
+  navToggle.addEventListener('click', () => header.classList.toggle('nav-open'));
+  document.addEventListener('click', e => {
+    if (!header.contains(e.target)) header.classList.remove('nav-open');
+  });
+
   // Build marquee text (duplicated for seamless loop)
   const ticker = CONFIG.TICKER.repeat(12);
   document.querySelectorAll('.marquee-text').forEach(el => {
@@ -226,15 +233,24 @@ function renderGraph(data) {
   const maxWeight = Math.max(...graphLinks.map(l => l.weight), 1);
 
   // Sqrt scale: node radius proportional to area, not radius
-  const rScale = d3.scaleSqrt().domain([1, Math.max(maxCount, 2)]).range([16, 48]);
+  const isMobile = window.innerWidth <= 768;
+  const rScale = d3.scaleSqrt().domain([1, Math.max(maxCount, 2)]).range(isMobile ? [12, 32] : [16, 48]);
 
   // More shared projects → shorter distance (closer nodes)
-  const distScale = d3.scaleLinear().domain([1, maxWeight]).range([180, 60]);
+  const distScale = d3.scaleLinear().domain([1, maxWeight]).range(isMobile ? [80, 40] : [180, 60]);
+  const padding = isMobile ? 60 : 0;
 
   const sim = d3.forceSimulation(graphNodes)
     .force('link',      d3.forceLink(graphLinks).id(d => d.id).distance(l => distScale(l.weight)).strength(0.5))
     .force('charge',    d3.forceManyBody().strength(d => -80 / d.count))
     .force('center',    d3.forceCenter(W / 2, H / 2))
+    .force('bounds',    isMobile ? () => {
+      graphNodes.forEach(n => {
+        const r = rScale(n.count);
+        n.x = Math.max(padding + r, Math.min(W - padding - r, n.x));
+        n.y = Math.max(padding + r, Math.min(H - padding - r, n.y));
+      });
+    } : null)
     .force('collision', d3.forceCollide().radius(d => {
       const r          = rScale(d.count);
       const labelHalfW = (d.id.length * 7 + 16) / 2; // approx half-width of text label
@@ -376,6 +392,8 @@ function clearHighlight() {
 }
 
 function applySelection() {
+  document.body.classList.toggle('has-selection', selectedNodes.size > 0);
+
   if (selectedNodes.size === 0) {
     clearHighlight();
     document.querySelectorAll('.project-btn').forEach(el => {

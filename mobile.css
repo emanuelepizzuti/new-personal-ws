@@ -1,0 +1,125 @@
+/* ─── Desktop: hide mobile-only elements ─────────────────────────────────── */
+
+.nav-toggle,
+.mobile-hint {
+  display: none;
+}
+
+/* ─── Mobile (max-width: 768px) ──────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+
+  /* ── Base ── */
+
+  html, body {
+    overflow: auto;
+    height: auto;
+  }
+
+  /* ── Header ── */
+
+  header {
+    padding: 0 16px;
+  }
+
+  .social-links {
+    display: none;
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    background: var(--bg);
+    padding: 16px 16px 20px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+    z-index: 20;
+    border-left: 1px solid var(--gray-4);
+    border-bottom: 1px solid var(--gray-4);
+  }
+
+  header.nav-open .social-links {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: block;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-family: "Inter", sans-serif;
+    font-size: var(--fontsize);
+    font-weight: var(--fontweight);
+    letter-spacing: var(--letter-spacing);
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  /* ── Layout ── */
+
+  main {
+    position: static;
+    margin-top: var(--header-h);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: calc(100svh - var(--header-h));
+  }
+
+  /* ── Graph section ── */
+
+  #graph-section {
+    order: 1;
+    flex: 0 0 55svh;
+    width: calc(100% - 16px);
+    margin: 8px auto 0;
+    border: 1px dashed var(--gray-5);
+    overflow: hidden;
+  }
+
+  /* ── Project list ── */
+
+  aside#project-list {
+    order: 2;
+    position: relative;
+    top: unset; left: unset; bottom: unset;
+    width: 100%;
+    height: auto;
+    padding: 20px 16px 8px;
+    overflow-y: visible;
+    justify-content: flex-start;
+    display: none;
+  }
+
+  body.has-selection aside#project-list {
+    display: flex;
+  }
+
+  .mobile-hint { order: 3; }
+
+  /* ── How-to hint ── */
+
+  #how-to {
+    display: none;
+  }
+
+  /* ── Mobile hint ── */
+
+  .mobile-hint {
+    display: block;
+    padding: 16px 16px 24px;
+    font-size: 10px;
+    color: var(--text-secondary);
+    letter-spacing: var(--letter-spacing);
+    line-height: 1.8;
+    text-align: left;
+  }
+
+  /* ── Node labels: smaller on mobile ── */
+
+  .node text {
+    font-size: 10px;
+  }
+
+}

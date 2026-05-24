@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobile.css">
   <style>@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -23,7 +24,8 @@
       <span id="tagline" class="tagline"></span>
     </div> -->
     <div class="header-col right">
-      <nav class="social-links">
+      <button class="nav-toggle" id="nav-toggle">Ciao!</button>
+      <nav class="social-links" id="social-links">
         <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a id="link-instagram" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a id="link-behance" href="#" target="_blank" rel="noopener noreferrer">Behance</a>
@@ -46,6 +48,7 @@
       <svg id="graph"></svg>
       <div id="graph-empty" class="graph-empty hidden">No fields to display.</div>
     </section>
+    <p class="mobile-hint">[Click on a field to explore the projects inside.[</p>
   </main>
 
   <!-- <footer>
