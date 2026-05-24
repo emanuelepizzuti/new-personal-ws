@@ -185,8 +185,8 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
   background-size: 42px 42px;
   mask-image: radial-gradient(ellipse 30% 50% at 50% 50%, black 0%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 30% 50% at 50% 50%, black 0%, transparent 100%);
@@ -238,8 +238,7 @@ aside {
   font-optical-sizing: auto;
   font-weight: var(--fontweight);
   text-align: right;
-  font-size: 10px;
-  line-height: 1.8em;
+  line-height: var(--line-height);
   color: var(--text-secondary)
   
 }
@@ -342,20 +341,20 @@ aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; 
   stroke: var(--node-default);
   stroke-width: 1px;
   cursor: pointer;
-  filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 10px rgba(75,100,255, 0.2));
+  filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 10px rgba(75,100,255,0.1));
   transition: fill 0.3s ease, stroke 0.3s ease;
 }
 
 .node circle:hover {
   stroke: var(--node-hover);
-  filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 8px rgba(75,100,255,0.4));
+  filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 8px rgba(75,100,255,0.35));
   /* transition: filter .1s linear; */
 }
 
 .node.is-active circle {
   fill: var(--bg);
   stroke: var(--node-hover);
-  filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 12px rgba(75,100,255,0.4));
+  filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 12px rgba(75,100,255,0.35));
 }
 
 .node.is-dimmed circle {
@@ -367,7 +366,7 @@ aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; 
 .node.is-selected circle {
   fill: var(--bg);
   stroke: var(--node-selected);
-  filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 12px rgba(75,100,255,0.4));
+  filter: drop-shadow(var(--shadow-dx, 0px) var(--shadow-dy, 0px) 12px rgba(75,100,255,0.35));
 }
 
 .node text {
