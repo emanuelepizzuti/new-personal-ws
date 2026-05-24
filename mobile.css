@@ -71,11 +71,15 @@
 
   #graph-section {
     order: 1;
-    flex: 0 0 55svh;
+    flex: 1 1 auto;
     width: calc(100% - 16px);
     margin: 8px auto 0;
     border: 1px dashed var(--gray-5);
     overflow: hidden;
+  }
+
+  body.has-selection #graph-section {
+    flex: 0 0 55svh;
   }
 
   /* ── Project list ── */
@@ -94,6 +98,10 @@
 
   body.has-selection aside#project-list {
     display: flex;
+  }
+
+  .project-btn.is-filtered-out {
+    display: none;
   }
 
   .mobile-hint { order: 3; }
