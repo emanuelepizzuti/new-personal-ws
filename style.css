@@ -103,7 +103,7 @@ header {
   position: fixed;
   top: calc(var(--header-h));
   left: 24px;
-  width: 420px;
+  width: 25vw;
   z-index: 20;
   background: var(--bg);
   display: flex;
@@ -210,7 +210,7 @@ main {
 aside {
   position: absolute;
   top: 0; left: 0; bottom: 0;
-  width: 420px;
+  width: 25vw;
   z-index: 5;
   padding: 24px 16px;
   overflow-y: auto;
@@ -226,7 +226,7 @@ aside {
   position: absolute;
   left: auto;
   right: 12px;
-  width: 420px;
+  width: 25vw;
   z-index: 5;
   overflow-y: auto;
   display: flex;
@@ -235,6 +235,7 @@ aside {
   align-items: right;
   justify-content: center;
   font-family: "Inter", sans-serif;
+  font-size: 11px;
   font-optical-sizing: auto;
   font-weight: var(--fontweight);
   text-align: right;
