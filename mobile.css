@@ -71,33 +71,62 @@
 
   #graph-section {
     order: 1;
-    flex: 1 1 auto;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0%;
     width: calc(100% - 16px);
     margin: 8px auto 0;
     border: 1px dashed var(--gray-5);
     overflow: hidden;
+    /* deselect: expand only after the text has faded out (0.35s delay) */
+    transition: flex-grow 0.38s ease 0.35s, flex-basis 0.38s ease 0.35s;
   }
 
   body.has-selection #graph-section {
-    flex: 0 0 55svh;
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: 55svh;
+    /* select: shrink immediately, no delay */
+    transition: flex-grow 0.38s ease, flex-basis 0.38s ease;
   }
 
   /* ── Project list ── */
 
-  aside#project-list {
+  /* ── Project list wrapper: instant height snap, opacity-only fade ── */
+
+  .project-list-wrapper {
     order: 2;
+    display: grid;
+    grid-template-rows: 0fr;
+    /* deselect: collapse after text finishes fading out */
+    transition: grid-template-rows 0s 0.35s;
+  }
+
+  body.has-selection .project-list-wrapper {
+    grid-template-rows: 1fr;
+    /* select: open space after graph finishes shrinking */
+    transition: grid-template-rows 0s 0.38s;
+  }
+
+  aside#project-list {
     position: relative;
     top: unset; left: unset; bottom: unset;
     width: 100%;
-    height: auto;
-    padding: 20px 16px 8px;
-    overflow-y: visible;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
     justify-content: flex-start;
-    display: none;
+    padding: 20px 16px 8px;
+    opacity: 0;
+    /* deselect: fade out immediately */
+    transition: opacity 0.35s ease;
   }
 
   body.has-selection aside#project-list {
-    display: flex;
+    opacity: 1;
+    /* select: fade in after graph shrinks (0.38s) */
+    transition: opacity 0.35s ease 0.38s;
   }
 
   .project-btn.is-filtered-out {
