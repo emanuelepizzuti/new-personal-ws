@@ -234,7 +234,7 @@ function renderGraph(data) {
 
   // Sqrt scale: node radius proportional to area, not radius
   const isMobile = window.innerWidth <= 768;
-  const rScale = d3.scaleSqrt().domain([1, Math.max(maxCount, 2)]).range(isMobile ? [12, 32] : [16, 48]);
+  const rScale = d3.scaleSqrt().domain([1, Math.max(maxCount, 2)]).range(isMobile ? [16, 36] : [20, 60]);
 
   // More shared projects → shorter distance (closer nodes)
   const distScale = d3.scaleLinear().domain([1, maxWeight]).range(isMobile ? [80, 40] : [180, 60]);
